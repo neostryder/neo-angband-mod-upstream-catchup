@@ -48,8 +48,8 @@ describe("catchup.levelRevisitTracking (upstream 5c45eb958)", () => {
     /* mod API 2 has no form of levelRevisited (gap register UC-3), so the rule
      * is inert until the game declares one. refreshRevisitedTracking is the
      * specification that declaration must match. */
-    expect(plugin.hooks({ id: "upstream-catchup", flags: { "catchup.levelRevisitTracking": true } })).toEqual({});
-    expect(plugin.hooks({ id: "upstream-catchup", flags: {} })).toEqual({});
-    expect(plugin.hooks({ id: "upstream-catchup", flags: { "catchup.levelRevisitTracking": false } })).toEqual({});
+    expect(plugin.hooks({ id: "upstream-catchup", flags: { "catchup.levelRevisitTracking": true } , settings: {}})).toEqual({});
+    expect(plugin.hooks({ id: "upstream-catchup", flags: {} , settings: {}})).toEqual({});
+    expect(plugin.hooks({ id: "upstream-catchup", flags: { "catchup.levelRevisitTracking": false } , settings: {}})).toEqual({});
   });
 });

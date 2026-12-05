@@ -110,14 +110,14 @@ describe("catchup.text gates the item-description hooks", () => {
   it("contributes both hooks only when the section is on", () => {
     /* "./plugin" resolves to the built plugin.js, so these check the shipped
      * bundle by what it returns rather than by function identity. */
-    const on = plugin.hooks({ id: "upstream-catchup", flags: { "catchup.text": true } }) ?? {};
+    const on = plugin.hooks({ id: "upstream-catchup", flags: { "catchup.text": true } , settings: {}}) ?? {};
     expect(on.objectInfoText?.("Affects your stealth\n", SITE)).toBe("Affects your stealth.\n");
     expect(on.effectIntro?.(intro({ itemClass: "wand", aimed: true }))).toBe("It requires a target. When used, it ");
     expect(on.messageText?.("The monster can not move.")).toBe("The monster cannot move.");
     expect(on.screenText?.("character's well being.", { screen: "core:help-symbols", part: "line" })).toBe("character's well-being.");
 
     for (const flags of [{}, { "catchup.text": false }]) {
-      const off = plugin.hooks({ id: "upstream-catchup", flags }) ?? {};
+      const off = plugin.hooks({ id: "upstream-catchup", flags , settings: {}}) ?? {};
       expect("objectInfoText" in off).toBe(false);
       expect("effectIntro" in off).toBe(false);
       expect("messageText" in off).toBe(false);

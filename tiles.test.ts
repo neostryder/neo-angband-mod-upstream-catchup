@@ -394,7 +394,7 @@ describe("the mod's tile declaration", () => {
 
   it("installs no filler while the rule is off", () => {
     for (const flags of [{ "catchup.tiles": false }, {}]) {
-      expect(plugin.policies({ id: "upstream-catchup", flags })).toEqual({});
+      expect(plugin.policies({ id: "upstream-catchup", flags , settings: {}})).toEqual({});
     }
     expect(plugin).not.toHaveProperty("register");
   });
@@ -424,10 +424,10 @@ describe("manifest.json", () => {
     expect(document.format).toBe("neo-angband/mod/manifest");
     expect(document.schemaVersion).toBe(2);
     expect(document.data.runtime).toBe("in-process");
-    expect(document.data.api).toBe(">=2.0.0 <3.0.0");
+    expect(document.data.api).toBe(">=2.2.0 <3.0.0");
     expect(() => validateManifest(document)).not.toThrow();
     /* The menu label uses the published engine registry at startup. */
-    expect([...(manifest.capabilities ?? [])].sort()).toEqual(["engine:access", "registry:menu", "registry:monster", "registry:projection", "registry:tiles"]);
+    expect([...(manifest.capabilities ?? [])].sort()).toEqual(["engine:access", "registry:command", "registry:menu", "registry:monster", "registry:projection", "registry:tiles"]);
   });
 
   it("declares the flags the plugin reads, and defaults every one of them off", () => {
@@ -435,13 +435,14 @@ describe("manifest.json", () => {
       "catchup.tiles",
       "catchup.projections",
       "catchup.shapeFlags",
+      "catchup.completeRest",
       "catchup.levelRevisitTracking",
     ]);
     for (const rule of manifest.rules) expect(rule.default, rule.flag).toBe(false);
   });
 
-  it("floors the engine at 1.23.0-beta.1, the build that runs mod API 2 from a mod folder", () => {
-    expect(manifest.engine).toBe(">=1.23.0-beta.1");
+  it("floors the engine at 1.23.0-beta.5, the build the published SDK and mod API 2.7.0 ship in", () => {
+    expect(manifest.engine).toBe(">=1.23.0-beta.5");
   });
 
   it("carries the version package.json carries", () => {
