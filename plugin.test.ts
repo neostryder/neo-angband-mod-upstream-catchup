@@ -9,11 +9,11 @@ import plugin from "./plugin";
 const RULES = ["catchup.tiles", "catchup.projections", "catchup.shapeFlags", "catchup.levelRevisitTracking", "catchup.completeRest", "catchup.text", "catchup.deathMoldHearing"] as const;
 
 function hooksFor(flags: Readonly<Record<string, boolean>>): Api2Hooks {
-  return plugin.hooks({ id: "upstream-catchup", flags }) ?? {};
+  return plugin.hooks({ id: "upstream-catchup", flags , settings: {}}) ?? {};
 }
 
 function policiesFor(flags: Readonly<Record<string, boolean>>): Api2Policies {
-  return plugin.policies({ id: "upstream-catchup", flags });
+  return plugin.policies({ id: "upstream-catchup", flags , settings: {}});
 }
 
 describe("the API 2 definition", () => {

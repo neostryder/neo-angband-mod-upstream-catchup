@@ -394,7 +394,7 @@ describe("the mod's tile declaration", () => {
 
   it("installs no filler while the rule is off", () => {
     for (const flags of [{ "catchup.tiles": false }, {}]) {
-      expect(plugin.policies({ id: "upstream-catchup", flags })).toEqual({});
+      expect(plugin.policies({ id: "upstream-catchup", flags , settings: {}})).toEqual({});
     }
     expect(plugin).not.toHaveProperty("register");
   });
@@ -441,8 +441,8 @@ describe("manifest.json", () => {
     for (const rule of manifest.rules) expect(rule.default, rule.flag).toBe(false);
   });
 
-  it("floors the engine at 1.23.0-beta.1, the build that runs mod API 2 from a mod folder", () => {
-    expect(manifest.engine).toBe(">=1.23.0-beta.1");
+  it("floors the engine at 1.23.0-beta.5, the build the published SDK and mod API 2.7.0 ship in", () => {
+    expect(manifest.engine).toBe(">=1.23.0-beta.5");
   });
 
   it("carries the version package.json carries", () => {

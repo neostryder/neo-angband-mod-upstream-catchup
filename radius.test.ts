@@ -147,9 +147,9 @@ describe("the plugin and this rule", () => {
     /* mod API 2 has no form of projectionRadius (gap register UC-2), so the
      * rule is inert until the game declares one. clampBlastRadius is the
      * specification that declaration must match. */
-    expect(plugin.hooks({ id: "upstream-catchup", flags: { "catchup.projections": true } })).toEqual({});
-    expect(plugin.hooks({ id: "upstream-catchup", flags: { "catchup.projections": false } })).toEqual({});
-    expect(plugin.hooks({ id: "upstream-catchup", flags: {} })).toEqual({});
+    expect(plugin.hooks({ id: "upstream-catchup", flags: { "catchup.projections": true } , settings: {}})).toEqual({});
+    expect(plugin.hooks({ id: "upstream-catchup", flags: { "catchup.projections": false } , settings: {}})).toEqual({});
+    expect(plugin.hooks({ id: "upstream-catchup", flags: {} , settings: {}})).toEqual({});
   });
 });
 
