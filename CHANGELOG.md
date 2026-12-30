@@ -24,6 +24,8 @@ were not retagged.
 
 ## [Unreleased]
 
+## 1.3.0-beta.3 - 2026-12-29
+
 ### Added
 
 - [Visible] [Balance] **Death molds can use the corrected hearing range.** The new setting Post-4.2.6 death mold hearing gives death molds a hearing range of 2 instead of 200, as upstream corrected after 4.2.6. It is off by default (upstream commit 5da31305a).
