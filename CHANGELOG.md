@@ -30,6 +30,7 @@ were not retagged.
 
 ### Changed
 
+- [Visible] [Compatibility] The mod now requires Neo Angband 1.23.0-beta.6 or later.
 - [Visible] [UI] **The upstream wording setting carries more corrections.** Trap descriptions name the stat each dart trap drains, the Home has a rewritten description, "can not" becomes "cannot" in descriptions, messages, symbol help, and equipment comparisons, and the disarm command's label mentions locking doors. The disarm label needs a game build with the command menu registry, and the other corrections work as before (upstream commit 73c851ab4, c6e499b5a, and 43ae88cd9).
 
 ## 1.3.0-beta.2 - 2026-10-30
