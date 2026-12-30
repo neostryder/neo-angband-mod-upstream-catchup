@@ -29,7 +29,7 @@ import {
   loadPackFile as loadJson,
   loadPackRecords as loadRecords,
 } from "@rpgm-tools/neo-angband-content/pack";
-import { GRAPHICS_MODE_CATALOG, bindCore } from "@rpgm-tools/neo-angband-core";
+import { ENGINE_VERSION, GRAPHICS_MODE_CATALOG, bindCore } from "@rpgm-tools/neo-angband-core";
 import type {
   CoreRegistries,
   GamePack,
@@ -441,8 +441,8 @@ describe("manifest.json", () => {
     for (const rule of manifest.rules) expect(rule.default, rule.flag).toBe(false);
   });
 
-  it("floors the engine at 1.23.0-beta.5, the build the published SDK and mod API 2.7.0 ship in", () => {
-    expect(manifest.engine).toBe(">=1.23.0-beta.5");
+  it("matches the engine floor to the installed Core version", () => {
+    expect(manifest.engine).toBe(`>=${ENGINE_VERSION}`);
   });
 
   it("carries the version package.json carries", () => {
